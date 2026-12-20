@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BriefReady</title>
+<meta name="claude:search" content="BriefReady turns a pasted client project request into an editable brief. It marks every point as Confirmed, Unclear or Missing with the exact quoted wording, lists vague terms, builds a deliverables checklist and prioritised client questions, and updates the brief as answers come in. Runs in the browser; similar to a requirements checker or scope clarifier.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="w">
+<div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1f3a5f"/><path d="M9 10h14M9 16h9M9 22h12" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M20 17l3 3 5-6" stroke="#4cc38a" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>BriefReady</div>
+<h1>Paste the request. See what it <span>actually</span> says.</h1>
+<p class="sub">Every point is marked Confirmed, Unclear or Missing, tied to the client’s own words. Nothing is guessed, and nothing leaves your browser.</p>
+
+<div class="card">
+<label for="src" class="n">Client request (chat message or email)</label>
+<textarea id="src" placeholder="Paste a project request here…"></textarea>
+<div class="row">
+<button id="go">Review request</button>
+<span class="n">Try:</span>
+<button class="g s" data-s="0">One-liner</button>
+<button class="g s" data-s="1">Detailed request</button>
+<button class="g s" data-s="2">Messy chat</button>
+</div>
+</div>
+
+<div id="out" class="hide">
+<div class="grid">
+<div>
+<div class="card sticky">
+<h2>Original wording</h2>
+<div id="orig" class="orig"></div>
+<div class="n" style="margin-top:10px"><mark class="confirmed">Confirmed</mark> <mark class="unclear">Unclear</mark> Tap a highlight to jump to its review.</div>
+<div id="prov" class="prov"></div>
+</div>
+</div>
+<div>
+<div class="card">
+<div class="n">Readiness to quote</div>
+<div class="big" id="score"></div>
+<div class="bar"><i id="barf"></i></div>
+<div id="verdict" style="font-weight:600"></div>
+</div>
+<div class="card">
+<h2>Review</h2>
+<div class="chips row" id="chips" style="margin:0 0 6px"></div>
+<div id="finds"></div>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>Questions for the client</h2>
+<p class="n" style="margin-top:0">Most important first. Type the client’s answer under a question and the brief below updates, marked as a client answer.</p>
+<div id="qs"></div>
+<div class="row"><button id="cq">Copy message to client</button></div>
+</div>
+
+<div class="card">
+<h2>Draft brief</h2>
+<p class="n" style="margin-top:0">Only confirmed details are filled in. Everything else says To be confirmed. All fields are editable.</p>
+<div id="fields"></div>
+<div class="fld"><label for="cl">Deliverables checklist</label><textarea id="cl" rows="6"></textarea></div>
+<div class="row">
+<button id="cb">Copy brief</button>
+<button class="g" id="dl">Download .md</button>
+<button class="g" id="rs">Reset my edits</button>
+</div>
+</div>
+</div>
+<footer>Built by Rugved Ramesh Bhandare · MIT licence · Runs entirely in your browser</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
